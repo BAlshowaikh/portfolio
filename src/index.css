@@ -49,16 +49,65 @@
   --color-accent-glow: rgba(147, 51, 234, 0.18);
 }
 
+/*
+  Resting dot color for DotGridBackground. Plain custom properties (not
+  under the --color-* namespace Tailwind scans for @theme), since these
+  are read at runtime via getComputedStyle() inside canvas drawing code
+  rather than used as Tailwind utility classes.
+*/
+:root {
+  --dot-color: rgba(244, 243, 247, 0.16);
+}
+
+:root[data-theme="light"] {
+  --dot-color: rgba(22, 21, 27, 0.12);
+}
+
 * {
   box-sizing: border-box;
 }
 
+/* Infinite horizontal scroll for LoadingIntro's ticker band. Moves by
+   exactly -50% because the ticker renders its text twice back to back —
+   once the first copy scrolls fully out, the second is in the exact
+   position the first started at, so the loop is seamless. */
+@keyframes intro-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 html {
   color-scheme: dark;
+  scroll-behavior: smooth;
+  /* 112.5% of the browser's default (usually 16px) = ~18px, but as a
+     percentage so it still respects a visitor's own font-size preference
+     instead of overriding it like a hardcoded px value would. Every
+     rem-based Tailwind utility site-wide scales up proportionally from this. */
+  font-size: 112.5%;
+}
+
+/* Keeps anchor-linked sections from surfacing partially hidden under the fixed Navbar pill. */
+section[id] {
+  scroll-margin-top: 6rem;
 }
 
 html[data-theme="light"] {
   color-scheme: light;
+}
+
+/* Hides the scrollbar on the Projects horizontal gallery — it's still
+   scrollable (wheel, drag, touch), just without a visible scrollbar track. */
+.project-scroller {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-scroller::-webkit-scrollbar {
+  display: none;
 }
 
 body {
