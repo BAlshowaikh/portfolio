@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Batool Alshowaikh — Full-stack developer focused on backend and database systems, AI/ML curious." />
+    <title>Batool Alshowaikh — Full-Stack Developer</title>
+    <!--
+      Runs before React mounts so the correct theme is on <html> for the
+      very first paint. Without this, the page would briefly flash the
+      default dark theme even for a visitor whose saved preference is
+      light. Kept in sync with getInitialTheme() in ThemeContext.tsx.
+    -->
+    <script>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

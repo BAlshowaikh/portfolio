@@ -1,0 +1,88 @@
+/*
+  index.css
+  Global styles and the theme token system. `@theme` defines the default
+  (dark) palette as CSS variables; Tailwind v4 auto-generates utilities
+  like bg-bg / text-fg / border-accent from any --color-* variable here.
+  [data-theme="light"] overrides those same variables, so the existing
+  utility classes repaint for light mode without needing dark:/light:
+  prefixes everywhere.
+*/
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+/* Redefines Tailwind's `dark:` variant to key off data-theme instead of
+   the OS prefers-color-scheme, so it follows the manual toggle. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* Defaults = dark theme; overridden below for [data-theme="light"] */
+  --color-bg: #09090c;
+  --color-bg-elevated: #131218;
+  --color-fg: #f4f3f7;
+  --color-fg-muted: #9c99a8;
+  --color-border: #232230;
+  --color-accent: #a855f7;
+  --color-accent-soft: #c084fc;
+  --color-accent-dim: #7c3aed;
+  --color-accent-glow: rgba(168, 85, 247, 0.35);
+}
+
+:root[data-theme="light"] {
+  --color-bg: #faf9fd;
+  --color-bg-elevated: #ffffff;
+  --color-fg: #16151b;
+  --color-fg-muted: #615e6c;
+  --color-border: #e5e2ec;
+  --color-accent: #9333ea;
+  --color-accent-soft: #a855f7;
+  --color-accent-dim: #7c3aed;
+  --color-accent-glow: rgba(147, 51, 234, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--color-fg);
+  margin: 0;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
