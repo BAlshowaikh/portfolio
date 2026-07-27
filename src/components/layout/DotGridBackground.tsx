@@ -12,7 +12,7 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 const SPACING = 36 // px between dots
 const BASE_RADIUS = 1.2 // resting dot size
 const MAX_RADIUS = 2.8 // size right under the cursor
-const INFLUENCE_RADIUS = 160 // px reach of the glow
+const INFLUENCE_RADIUS = 100 // px reach of the glow
 const MAX_GLOW_BLUR = 14
 
 // Canvas can't read var(--x) directly, so resolve theme colors to real strings.

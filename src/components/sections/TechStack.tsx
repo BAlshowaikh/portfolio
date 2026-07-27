@@ -5,7 +5,11 @@
   brand icon + label with a visible accent border, switching category
   zoom-fades the old set out and the new set in (Framer Motion
   AnimatePresence, `popLayout` so the remaining cards reflow immediately
-  instead of waiting for exiting ones to finish).
+  instead of waiting for exiting ones to finish). The grid is a flex-wrap
+  of fixed-width cards, not CSS grid — popLayout absolute-positions
+  exiting elements using their "static position," which CSS Grid computes
+  unreliably for absolutely-positioned items (a documented Framer Motion
+  limitation), causing exits to jump instead of fading in place.
 
   Icons are fetched from skillicons.dev (real multi-color brand logos —
   something the site's own monochrome react-icons can't reproduce) and
@@ -52,7 +56,7 @@ export function TechStack() {
         ))}
       </div>
 
-      <div className="grid w-full max-w-4xl grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      <div className="relative flex w-full max-w-4xl flex-wrap justify-center gap-4">
         <AnimatePresence mode="popLayout">
           {visibleItems.map((item) => (
             <motion.div
@@ -62,7 +66,7 @@ export function TechStack() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.7 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="flex flex-col items-center gap-3 rounded-xl border-2 border-accent/40 bg-bg-elevated px-4 py-6 transition-all duration-300 [&:hover]:-translate-y-1 [&:hover]:border-accent [&:hover]:shadow-xl [&:hover]:shadow-accent/30"
+              className="flex w-28 shrink-0 flex-col items-center gap-3 rounded-xl border-2 border-accent/40 bg-bg-elevated px-4 py-6 transition-all duration-300 sm:w-32 [&:hover]:-translate-y-1 [&:hover]:border-accent [&:hover]:shadow-xl [&:hover]:shadow-accent/30"
             >
               {item.skillicon ? (
                 <img
