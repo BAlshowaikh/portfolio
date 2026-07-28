@@ -14,9 +14,11 @@
   the two concerns on separate elements avoids that.
 */
 import { useEffect, useRef } from 'react'
+import { motion } from 'framer-motion'
 import { FiAward, FiFolder, FiGithub } from 'react-icons/fi'
 import { projects, type Project } from '@/data/projects'
 import { SectionHeading } from '@/components/common/SectionHeading'
+import { FADE_UP } from '@/lib/animation'
 
 export function Projects() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -76,8 +78,8 @@ export function Projects() {
           ref={scrollerRef}
           className="project-scroller mt-12 flex gap-6 overflow-x-auto px-6 pt-3 pb-4"
         >
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+          {projects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
           ))}
           <div aria-hidden="true" className="w-px shrink-0" />
         </div>
@@ -86,57 +88,63 @@ export function Projects() {
   )
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <article className="group relative w-[320px] shrink-0 snap-start transition-transform duration-300 [&:hover]:z-10 [&:hover]:scale-[1.04] md:w-[380px]">
-      <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg-elevated transition-shadow duration-300 [.group:hover_&]:border-accent/60 [.group:hover_&]:shadow-xl [.group:hover_&]:shadow-accent/30">
-        <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-accent/15 to-accent-dim/10">
-          <FiFolder className="size-10 text-accent/50" />
+    <motion.div
+      {...FADE_UP}
+      transition={{ duration: 0.5, ease: 'easeOut', delay: index * 0.08 }}
+      className="w-[320px] shrink-0 snap-start md:w-[380px]"
+    >
+      <article className="group relative h-full transition-transform duration-300 [&:hover]:z-10 [&:hover]:scale-[1.04]">
+        <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg-elevated transition-shadow duration-300 [.group:hover_&]:border-accent/60 [.group:hover_&]:shadow-xl [.group:hover_&]:shadow-accent/30">
+          <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-gradient-to-br from-accent/15 to-accent-dim/10">
+            <FiFolder className="size-10 text-accent/50" />
 
-          {/* Purple "glass" overlay — translucent + blurred, not a solid fill, so the thumbnail stays visible underneath */}
-          <div className="absolute inset-0 flex items-center justify-center gap-3 bg-accent/5 opacity-0 backdrop-blur-sm transition-opacity duration-300 [.group:hover_&]:opacity-100">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full bg-white px-4 py-2 text-sm font-medium text-accent-dim transition-colors [&:hover]:bg-white/90"
-              >
-                Visit Site
-              </a>
+            {/* Purple "glass" overlay — translucent + blurred, not a solid fill, so the thumbnail stays visible underneath */}
+            <div className="absolute inset-0 flex items-center justify-center gap-3 bg-accent/5 opacity-0 backdrop-blur-sm transition-opacity duration-300 [.group:hover_&]:opacity-100">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full bg-white px-4 py-2 text-sm font-medium text-accent-dim transition-colors [&:hover]:bg-white/90"
+                >
+                  Visit Site
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/70 px-4 py-2 text-sm font-medium text-white transition-colors [&:hover]:bg-white/10"
+                >
+                  <FiGithub className="size-4" /> GitHub Repo
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div className="p-6">
+            {project.award && (
+              <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
+                <FiAward className="size-3.5" />
+                {project.award}
+              </p>
             )}
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/70 px-4 py-2 text-sm font-medium text-white transition-colors [&:hover]:bg-white/10"
-              >
-                <FiGithub className="size-4" /> GitHub Repo
-              </a>
-            )}
+            <h3 className="font-display text-lg font-medium">{project.title}</h3>
+            <p className="mt-2 text-sm text-fg-muted">{project.description}</p>
+
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {project.tech.map((tech) => (
+                <span key={tech} className="rounded-full border border-border px-2 py-0.5 text-xs text-fg-muted">
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
-
-        <div className="p-6">
-          {project.award && (
-            <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
-              <FiAward className="size-3.5" />
-              {project.award}
-            </p>
-          )}
-          <h3 className="font-display text-lg font-medium">{project.title}</h3>
-          <p className="mt-2 text-sm text-fg-muted">{project.description}</p>
-
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {project.tech.map((tech) => (
-              <span key={tech} className="rounded-full border border-border px-2 py-0.5 text-xs text-fg-muted">
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </article>
+      </article>
+    </motion.div>
   )
 }

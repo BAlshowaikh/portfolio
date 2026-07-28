@@ -12,6 +12,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { experience } from '@/data/experience'
 import { SectionHeading } from '@/components/common/SectionHeading'
+import { FADE_UP } from '@/lib/animation'
 
 const DOT_SIZE = 14 // px, matches the size-3.5 core dot below
 
@@ -67,8 +68,13 @@ export function Experience() {
         </motion.span>
 
         <div className="space-y-20">
-          {experience.map((item) => (
-            <div key={item.id} className="grid grid-cols-[1fr_3rem_1fr] gap-x-2">
+          {experience.map((item, index) => (
+            <motion.div
+              key={item.id}
+              {...FADE_UP}
+              transition={{ duration: 0.5, ease: 'easeOut', delay: index * 0.12 }}
+              className="grid grid-cols-[1fr_3rem_1fr] gap-x-2"
+            >
               <div>
                 <p className="text-2xl font-semibold md:text-3xl">{item.org}</p>
                 <p className="mt-1 font-mono text-base tracking-widest text-accent uppercase">{item.period}</p>
@@ -78,7 +84,7 @@ export function Experience() {
                 <h3 className="font-display text-lg font-medium md:text-xl">{item.role}</h3>
                 <p className="mt-2 text-fg-muted">{item.description}</p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

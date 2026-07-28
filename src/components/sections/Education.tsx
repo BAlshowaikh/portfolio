@@ -9,12 +9,7 @@ import { motion } from 'framer-motion'
 import { FiAward, FiBookOpen, FiCalendar } from 'react-icons/fi'
 import { education } from '@/data/education'
 import { SectionHeading } from '@/components/common/SectionHeading'
-
-const FADE_UP = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.3 },
-}
+import { FADE_UP } from '@/lib/animation'
 
 export function Education() {
   return (

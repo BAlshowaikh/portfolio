@@ -10,6 +10,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { FiCheckCircle, FiGithub, FiLinkedin, FiMail, FiSend } from 'react-icons/fi'
 import { contact } from '@/data/contact'
 import { SectionHeading } from '@/components/common/SectionHeading'
+import { FADE_UP } from '@/lib/animation'
 
 const SUCCESS_TOAST_DURATION_MS = 4000
 
@@ -65,7 +66,7 @@ export function Contact() {
       <SectionHeading lines={['Get In', 'Touch']} />
 
       <div className="grid w-full max-w-3xl gap-10 sm:grid-cols-2">
-        <div className="flex flex-col gap-5">
+        <motion.div {...FADE_UP} transition={{ duration: 0.5, ease: 'easeOut' }} className="flex flex-col gap-5">
           <p className="text-base leading-relaxed text-fg-muted">
             Have a project in mind or just want to say hi? Reach out through any of these:
           </p>
@@ -81,9 +82,14 @@ export function Contact() {
               {label}
             </a>
           ))}
-        </div>
+        </motion.div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+        <motion.form
+          onSubmit={handleSubmit}
+          {...FADE_UP}
+          transition={{ duration: 0.5, ease: 'easeOut', delay: 0.15 }}
+          className="flex flex-col gap-3"
+        >
           <input
             type="text"
             name="name"
@@ -122,22 +128,33 @@ export function Contact() {
                 : 'Contact form isn’t configured yet — email me directly for now.'}
             </p>
           )}
-        </form>
+        </motion.form>
       </div>
 
       <AnimatePresence>
         {status === 'success' && (
-          <motion.div
-            role="status"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed top-1/2 left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 rounded-xl border border-accent/60 bg-bg-elevated px-5 py-4 text-sm font-medium text-fg shadow-xl shadow-accent/30"
-          >
-            <FiCheckCircle className="size-4 text-accent" />
-            Message sent — thanks for reaching out!
-          </motion.div>
+          <>
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="fixed inset-0 z-40 bg-bg/70 backdrop-blur-sm"
+            />
+            <motion.div
+              role="status"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="fixed top-1/2 left-1/2 z-50 flex w-[90vw] max-w-sm -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 rounded-2xl border border-accent/60 bg-bg-elevated px-10 py-10 text-center shadow-xl shadow-accent/30"
+            >
+              <FiCheckCircle className="size-10 text-accent" />
+              <p className="text-lg font-medium text-fg">Message sent!</p>
+              <p className="text-sm text-fg-muted">Thanks for reaching out — I'll get back to you soon.</p>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </section>

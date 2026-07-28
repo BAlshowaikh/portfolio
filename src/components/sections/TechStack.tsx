@@ -28,6 +28,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { CATEGORIES, techStack, type Category } from '@/data/techStack'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { useTheme } from '@/hooks/useTheme'
+import { FADE_UP } from '@/lib/animation'
 
 export function TechStack() {
   const [activeCategory, setActiveCategory] = useState<Category>('All')
@@ -39,7 +40,11 @@ export function TechStack() {
     <section id="tech-stack" className="flex min-h-svh flex-col items-center justify-center gap-10 px-6 py-24">
       <SectionHeading lines={['Tech', 'Stack']} />
 
-      <div className="flex flex-wrap justify-center gap-3">
+      <motion.div
+        {...FADE_UP}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
+        className="flex flex-wrap justify-center gap-3"
+      >
         {CATEGORIES.map((category) => (
           <button
             key={category}
@@ -54,7 +59,7 @@ export function TechStack() {
             {category}
           </button>
         ))}
-      </div>
+      </motion.div>
 
       <div className="relative flex w-full max-w-4xl flex-wrap justify-center gap-4">
         <AnimatePresence mode="popLayout">
