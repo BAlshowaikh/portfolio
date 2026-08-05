@@ -48,6 +48,7 @@ export const techStack: TechItem[] = [
   { name: 'Express', category: 'Frameworks & Libraries', skillicon: 'express' },
   { name: 'React (Vite)', category: 'Frameworks & Libraries', skillicon: 'react' },
   { name: 'Django', category: 'Frameworks & Libraries', skillicon: 'django' },
+  { name: 'Spring Boot', category: 'Frameworks & Libraries', skillicon: 'spring' },
   { name: 'LangChain', category: 'Frameworks & Libraries', icon: SiLangchain },
   { name: 'TensorFlow', category: 'Frameworks & Libraries', skillicon: 'tensorflow' },
   { name: 'Scikit-learn', category: 'Frameworks & Libraries', skillicon: 'scikitlearn' },
