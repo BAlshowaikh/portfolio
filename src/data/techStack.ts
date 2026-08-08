@@ -68,6 +68,7 @@ export const techStack: TechItem[] = [
 
   // Cloud & DevOps
   { name: 'AWS', category: 'Cloud & DevOps', skillicon: 'aws' },
+  { name: 'Docker', category: 'Cloud & DevOps', skillicon: 'docker' },
 
   // Tools
   { name: 'VS Code', category: 'Tools', skillicon: 'vscode' },

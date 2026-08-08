@@ -22,6 +22,14 @@ const LoadingIntro = lazy(() =>
 
 const INTRO_SESSION_KEY = 'portfolio-intro-shown'
 
+// Suspense fallback shown while the LoadingIntro chunk downloads. Matches its
+// fixed full-screen overlay and fixed light background (see LoadingIntro.tsx)
+// so there's no gap where the page content underneath is visible before the
+// real intro mounts.
+function IntroFallback() {
+  return <div className="fixed inset-0 z-[100]" style={{ backgroundColor: '#faf9fd' }} />
+}
+
 function App() {
   // Initializer runs synchronously on first render, before paint — so the
   // intro either is or isn't part of the very first frame, no flash either way.
@@ -50,7 +58,7 @@ function App() {
       <Contact />
 
       {showIntro && (
-        <Suspense fallback={null}>
+        <Suspense fallback={<IntroFallback />}>
           <LoadingIntro onFinish={handleIntroFinish} />
         </Suspense>
       )}

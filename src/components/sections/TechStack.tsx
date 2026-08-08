@@ -34,7 +34,10 @@ export function TechStack() {
   const [activeCategory, setActiveCategory] = useState<Category>('All')
   const { theme } = useTheme()
 
-  const visibleItems = activeCategory === 'All' ? techStack : techStack.filter((item) => item.category === activeCategory)
+  const visibleItems =
+    activeCategory === 'All'
+      ? [...techStack].sort((a, b) => a.name.localeCompare(b.name))
+      : techStack.filter((item) => item.category === activeCategory)
 
   return (
     <section id="tech-stack" className="flex min-h-svh flex-col items-center justify-center gap-10 px-6 py-24">

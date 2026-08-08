@@ -15,7 +15,7 @@ import { motion } from 'framer-motion'
 import type { Mesh } from 'three'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 
-const LOAD_DURATION_MS = 8000
+const LOAD_DURATION_MS = 6000
 const EXIT_DURATION_S = 0.6
 const TITLES = ['Full-Stack Developer', 'AI Enthusiast', 'Backend Specialist']
 const TICKER_TEXT = TITLES.join('   •   ') + '   •   '
