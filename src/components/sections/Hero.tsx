@@ -19,6 +19,7 @@ export function Hero() {
           <p className="font-mono text-base tracking-widest text-accent uppercase">Hi, I'm</p>
           <h1 className="mt-2 font-display text-6xl font-medium md:text-7xl">{profile.name}</h1>
           <p className="mt-3 text-xl text-fg-muted">{profile.title}</p>
+          <p className="mt-2 max-w-xl font-display text-lg text-accent italic md:mx-0 mx-auto">{profile.mission}</p>
           <p className="mt-6 max-w-xl text-lg text-fg-muted md:mx-0 mx-auto">{profile.bio}</p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
