@@ -25,6 +25,7 @@
 */
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { FiSearch, FiX } from 'react-icons/fi'
 import { CATEGORIES, techStack, type Category } from '@/data/techStack'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { useTheme } from '@/hooks/useTheme'
@@ -32,12 +33,18 @@ import { FADE_UP } from '@/lib/animation'
 
 export function TechStack() {
   const [activeCategory, setActiveCategory] = useState<Category>('All')
+  const [query, setQuery] = useState('')
   const { theme } = useTheme()
 
-  const visibleItems =
+  const byCategory =
     activeCategory === 'All'
       ? [...techStack].sort((a, b) => a.name.localeCompare(b.name))
       : techStack.filter((item) => item.category === activeCategory)
+
+  const normalizedQuery = query.trim().toLowerCase()
+  const visibleItems = normalizedQuery
+    ? byCategory.filter((item) => item.name.toLowerCase().includes(normalizedQuery))
+    : byCategory
 
   return (
     <section id="tech-stack" className="flex min-h-svh flex-col items-center justify-center gap-10 px-6 py-24">
@@ -64,7 +71,36 @@ export function TechStack() {
         ))}
       </motion.div>
 
-      <div className="relative flex w-full max-w-4xl flex-wrap justify-center gap-4">
+      <motion.div
+        {...FADE_UP}
+        transition={{ duration: 0.5, ease: 'easeOut', delay: 0.1 }}
+        className="relative w-full max-w-3xl"
+      >
+        <FiSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-fg-muted" />
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search tech stack..."
+          aria-label="Search tech stack"
+          className="w-full rounded-xl border border-border bg-bg-elevated py-3 pl-11 pr-10 text-sm outline-none transition-colors focus:border-accent"
+        />
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery('')}
+            aria-label="Clear search"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-fg-muted [&:hover]:text-fg"
+          >
+            <FiX />
+          </button>
+        )}
+      </motion.div>
+
+      <div className="relative flex min-h-24 w-full max-w-4xl flex-wrap items-start justify-center gap-4">
+        {visibleItems.length === 0 && (
+          <p className="text-sm text-fg-muted">No matching tech found.</p>
+        )}
         <AnimatePresence mode="popLayout">
           {visibleItems.map((item) => (
             <motion.div

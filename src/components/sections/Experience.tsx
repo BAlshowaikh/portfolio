@@ -51,15 +51,18 @@ export function Experience() {
 
       <div ref={trackRef} className="relative mt-20">
         {/* Accent fill line: fixed-height div, scaled 0->1 via scaleY
-            (anchored to the top via originY) rather than animating height directly. */}
+            (anchored to the top via originY) rather than animating height directly.
+            Sits at the left edge on mobile (room is too tight for a centered
+            3-column layout there) and moves to center at md, matching the
+            timeline grid's own mobile->desktop column switch below. */}
         <motion.div
           style={{ scaleY: scrollYProgress, originY: 0, x: '-50%' }}
-          className="absolute top-0 left-1/2 h-full w-0.5 bg-gradient-to-b from-transparent via-accent-soft to-accent shadow-[0_0_8px_1px_var(--color-accent-glow)]"
+          className="absolute top-0 left-3 h-full w-0.5 bg-gradient-to-b from-transparent via-accent-soft to-accent shadow-[0_0_8px_1px_var(--color-accent-glow)] md:left-1/2"
         />
         {/* Glowing dot at the fill line's current tip — a large soft blurred
             radial-gradient halo behind a small solid core, for a lens-flare
             style bloom rather than the harder-edged look box-shadow alone gives. */}
-        <motion.span style={{ x: '-50%', y: dotY }} className="absolute top-0 left-1/2">
+        <motion.span style={{ x: '-50%', y: dotY }} className="absolute top-0 left-3 md:left-1/2">
           <span
             className="absolute top-1/2 left-1/2 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full blur-xl"
             style={{ background: 'radial-gradient(circle, var(--color-accent) 0%, transparent 70%)' }}
@@ -67,19 +70,19 @@ export function Experience() {
           <span className="relative block size-3.5 rounded-full bg-white shadow-[0_0_10px_3px_var(--color-accent),0_0_24px_10px_var(--color-accent-glow)]" />
         </motion.span>
 
-        <div className="space-y-20">
+        <div className="space-y-12 md:space-y-20">
           {experience.map((item, index) => (
             <motion.div
               key={item.id}
               {...FADE_UP}
               transition={{ duration: 0.5, ease: 'easeOut', delay: index * 0.12 }}
-              className="grid grid-cols-[1fr_3rem_1fr] gap-x-2"
+              className="grid grid-cols-1 gap-y-3 pl-10 md:grid-cols-[1fr_3rem_1fr] md:gap-x-2 md:gap-y-0 md:pl-0"
             >
               <div>
                 <p className="text-2xl font-semibold md:text-3xl">{item.org}</p>
                 <p className="mt-1 font-mono text-base tracking-widest text-accent uppercase">{item.period}</p>
               </div>
-              <div />
+              <div className="hidden md:block" />
               <div>
                 <h3 className="font-display text-lg font-medium md:text-xl">{item.role}</h3>
                 <p className="mt-2 text-fg-muted">{item.description}</p>
